@@ -5,6 +5,7 @@ import { InMemoryVillageRepository } from '../../src/infrastructure/repositories
 import { StaticProductRepository } from '../../src/infrastructure/repositories/StaticProductRepository';
 import { WhatsAppLinkDispatcher } from '../../src/infrastructure/dispatchers/WhatsAppLinkDispatcher';
 import { LocalStoragePreferenceRepository } from '../../src/infrastructure/repositories/LocalStoragePreferenceRepository';
+import { SupabaseAuthService } from '../../src/infrastructure/auth/SupabaseAuthService';
 import type { IVillageRepository } from '../../src/core/domain/repositories/IVillageRepository';
 import type { IProductRepository } from '../../src/core/domain/repositories/IProductRepository';
 import type { IOrderDispatcher } from '../../src/core/domain/repositories/IOrderDispatcher';
@@ -22,6 +23,7 @@ describe('DI Composition Root (container.ts)', () => {
       expect(container.productRepository).toBeDefined();
       expect(container.orderDispatcher).toBeDefined();
       expect(container.preferenceRepository).toBeDefined();
+      expect(container.authService).toBeDefined();
     });
 
     it('should bind villageRepository to InMemoryVillageRepository implementing IVillageRepository', async () => {
@@ -97,6 +99,10 @@ describe('DI Composition Root (container.ts)', () => {
       expect(container.preferenceRepository.getLanguage()).toBeNull();
       expect(container.preferenceRepository.getSavedCustomerDetails()).toBeNull();
     });
+
+    it('should bind authService to SupabaseAuthService implementing IAuthService', () => {
+      expect(container.authService).toBeInstanceOf(SupabaseAuthService);
+    });
   });
 
   describe('createAppContainer Factory Function', () => {
@@ -107,12 +113,14 @@ describe('DI Composition Root (container.ts)', () => {
       expect(freshContainer.productRepository).toBeInstanceOf(StaticProductRepository);
       expect(freshContainer.orderDispatcher).toBeInstanceOf(WhatsAppLinkDispatcher);
       expect(freshContainer.preferenceRepository).toBeInstanceOf(LocalStoragePreferenceRepository);
+      expect(freshContainer.authService).toBeInstanceOf(SupabaseAuthService);
 
       // Ensure fresh instances are created
       expect(freshContainer.villageRepository).not.toBe(container.villageRepository);
       expect(freshContainer.productRepository).not.toBe(container.productRepository);
       expect(freshContainer.orderDispatcher).not.toBe(container.orderDispatcher);
       expect(freshContainer.preferenceRepository).not.toBe(container.preferenceRepository);
+      expect(freshContainer.authService).not.toBe(container.authService);
     });
 
     it('should allow partial overriding with custom mock villageRepository', async () => {

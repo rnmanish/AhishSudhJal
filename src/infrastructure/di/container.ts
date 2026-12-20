@@ -2,17 +2,20 @@ import type { IVillageRepository } from '../../core/domain/repositories/IVillage
 import type { IProductRepository } from '../../core/domain/repositories/IProductRepository';
 import type { IOrderDispatcher } from '../../core/domain/repositories/IOrderDispatcher';
 import type { IPreferenceRepository } from '../../core/domain/repositories/IPreferenceRepository';
+import type { IAuthService } from '../../core/domain/repositories/IAuthService';
 
 import { InMemoryVillageRepository } from '../repositories/InMemoryVillageRepository';
 import { StaticProductRepository } from '../repositories/StaticProductRepository';
 import { WhatsAppLinkDispatcher } from '../dispatchers/WhatsAppLinkDispatcher';
 import { LocalStoragePreferenceRepository } from '../repositories/LocalStoragePreferenceRepository';
+import { SupabaseAuthService } from '../auth/SupabaseAuthService';
 
 export interface AppContainer {
   readonly villageRepository: IVillageRepository;
   readonly productRepository: IProductRepository;
   readonly orderDispatcher: IOrderDispatcher;
   readonly preferenceRepository: IPreferenceRepository;
+  readonly authService: IAuthService;
 }
 
 export interface ContainerDependencies {
@@ -20,6 +23,7 @@ export interface ContainerDependencies {
   readonly productRepository?: IProductRepository;
   readonly orderDispatcher?: IOrderDispatcher;
   readonly preferenceRepository?: IPreferenceRepository;
+  readonly authService?: IAuthService;
 }
 
 /**
@@ -33,11 +37,12 @@ export function createAppContainer(dependencies: ContainerDependencies = {}): Ap
     orderDispatcher: dependencies.orderDispatcher ?? new WhatsAppLinkDispatcher(),
     preferenceRepository:
       dependencies.preferenceRepository ?? new LocalStoragePreferenceRepository(),
+    authService: dependencies.authService ?? new SupabaseAuthService(),
   };
 }
 
 /**
  * Singleton composition root for the application.
- * All concrete repositories and dispatchers are instantiated here.
+ * All concrete repositories, dispatchers, and services are instantiated here.
  */
 export const container: AppContainer = createAppContainer();

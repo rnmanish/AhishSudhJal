@@ -8,6 +8,7 @@ import type { IVillageRepository } from '../../core/domain/repositories/IVillage
 import type { IProductRepository } from '../../core/domain/repositories/IProductRepository';
 import type { IOrderDispatcher } from '../../core/domain/repositories/IOrderDispatcher';
 import type { IPreferenceRepository } from '../../core/domain/repositories/IPreferenceRepository';
+import type { IAuthService } from '../../core/domain/repositories/IAuthService';
 
 export const ContainerContext = createContext<AppContainer | null>(null);
 
@@ -34,7 +35,7 @@ export interface AppProvidersProps {
 
 /**
  * Root composition provider for Ashish Sudh Jal.
- * Wraps ContainerProvider (and future i18n/auth providers) into a single provider hierarchy.
+ * Wraps ContainerProvider into a single provider hierarchy.
  */
 export function AppProviders({
   children,
@@ -83,4 +84,11 @@ export function useOrderDispatcher(): IOrderDispatcher {
  */
 export function usePreferenceRepository(): IPreferenceRepository {
   return useContainer().preferenceRepository;
+}
+
+/**
+ * Dedicated hook to access IAuthService.
+ */
+export function useAuthService(): IAuthService {
+  return useContainer().authService;
 }

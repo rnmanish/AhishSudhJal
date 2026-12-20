@@ -30,6 +30,79 @@ export interface TrustBadgeTranslation {
   readonly desc: string;
 }
 
+export interface VillageDeliveryTranslations {
+  readonly breadcrumbHome: string;
+  readonly breadcrumbCoverage: string;
+  readonly heroBadgePlant: string;
+  readonly heroBadgeArea: string;
+  readonly heroBadgeSla: string;
+  readonly heroTitle: string;
+  readonly heroSubtitle: string;
+  readonly whatsappOrderCta: string;
+  readonly callHotlineCta: string;
+  readonly whatsappHeroMessage: string;
+  readonly whatsappProductMessage: string;
+  readonly metricSlaLabel: string;
+  readonly metricDistanceLabel: string;
+  readonly metricDistancePlant: string;
+  readonly metricDistanceKm: string;
+  readonly metricPincodeLabel: string;
+  readonly metricFeeLabel: string;
+  readonly metricFreeDelivery: string;
+  readonly productsBadge: string;
+  readonly productsTitle: string;
+  readonly productsSubtitle: string;
+  readonly perUnitLabel: string;
+  readonly recurringBadge: string;
+  readonly depositBadgeFirstOrder: string;
+  readonly depositBadgeZero: string;
+  readonly orderInVillageCta: string;
+  readonly standardsBadge: string;
+  readonly standardsTitle: string;
+  readonly standardsSubtitle: string;
+  readonly standard1Title: string;
+  readonly standard1Desc: string;
+  readonly standard2Title: string;
+  readonly standard2Desc: string;
+  readonly standard3Title: string;
+  readonly standard3Desc: string;
+  readonly standard4Title: string;
+  readonly standard4Desc: string;
+  readonly stepsBadge: string;
+  readonly stepsTitle: string;
+  readonly stepsSubtitle: string;
+  readonly step1Title: string;
+  readonly step1Desc: string;
+  readonly step2Title: string;
+  readonly step2Desc: string;
+  readonly step3Title: string;
+  readonly step3Desc: string;
+  readonly step4Title: string;
+  readonly step4Desc: string;
+  readonly toolsBadge: string;
+  readonly toolsTitle: string;
+  readonly toolsSubtitle: string;
+  readonly toolTdsTitle: string;
+  readonly toolTdsDesc: string;
+  readonly toolTdsAction: string;
+  readonly toolEventTitle: string;
+  readonly toolEventDesc: string;
+  readonly toolEventAction: string;
+  readonly toolMapTitle: string;
+  readonly toolMapDesc: string;
+  readonly toolMapAction: string;
+  readonly meshBadge: string;
+  readonly meshTitle: string;
+  readonly meshSubtitle: string;
+  readonly meshCurrentBadge: string;
+  readonly meshDistanceBadge: string;
+  readonly meshTooltip: string;
+  readonly metaTitle: string;
+  readonly metaDescription: string;
+  readonly notFoundTitle: string;
+  readonly notFoundDesc: string;
+}
+
 export interface AppTranslations {
   readonly meta: {
     readonly title: string;
@@ -298,6 +371,7 @@ export interface AppTranslations {
     readonly guests: string;
     readonly languageToggle: string;
   };
+  readonly villageDelivery: VillageDeliveryTranslations;
 }
 
 export type Translations = AppTranslations;
@@ -407,6 +481,7 @@ function buildTranslations(lang: SupportedLanguage): AppTranslations {
       copyright: dict.brand.copyright.replace('{year}', '2026'),
     },
     common: dict.common,
+    villageDelivery: dict.villageDelivery,
   };
 }
 

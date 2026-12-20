@@ -10,6 +10,7 @@ import {
   useProductRepository,
   useOrderDispatcher,
   usePreferenceRepository,
+  useAuthService,
 } from '../../src/infrastructure/di/AppProviders';
 import { container as defaultContainer, createAppContainer } from '../../src/infrastructure/di/container';
 import type { AppContainer } from '../../src/infrastructure/di/container';
@@ -17,6 +18,7 @@ import type { IVillageRepository } from '../../src/core/domain/repositories/IVil
 import type { IProductRepository } from '../../src/core/domain/repositories/IProductRepository';
 import type { IOrderDispatcher } from '../../src/core/domain/repositories/IOrderDispatcher';
 import type { IPreferenceRepository } from '../../src/core/domain/repositories/IPreferenceRepository';
+import type { IAuthService } from '../../src/core/domain/repositories/IAuthService';
 import { OrderDraft } from '../../src/core/domain/entities/OrderDraft';
 import type { CalculatedOrderSummary } from '../../src/core/domain/entities/OrderDraft';
 import { IndianPhoneNumber } from '../../src/core/domain/value-objects/IndianPhoneNumber';
@@ -108,6 +110,17 @@ describe('DI AppProviders and Context Hooks (AppProviders.tsx)', () => {
         'useContainer must be used within an AppProviders or ContainerProvider component.'
       );
     });
+
+    it('should throw error when useAuthService is called outside provider', () => {
+      function NakedAuthConsumer() {
+        useAuthService();
+        return null;
+      }
+
+      expect(() => renderToStaticMarkup(React.createElement(NakedAuthConsumer))).toThrow(
+        'useContainer must be used within an AppProviders or ContainerProvider component.'
+      );
+    });
   });
 
   describe('AppProviders with Default Container', () => {
@@ -130,6 +143,7 @@ describe('DI AppProviders and Context Hooks (AppProviders.tsx)', () => {
       expect(resolved.productRepository).toBe(defaultContainer.productRepository);
       expect(resolved.orderDispatcher).toBe(defaultContainer.orderDispatcher);
       expect(resolved.preferenceRepository).toBe(defaultContainer.preferenceRepository);
+      expect(resolved.authService).toBe(defaultContainer.authService);
     });
 
     it('should allow consumers to access individual repositories via dedicated hooks', () => {
@@ -137,12 +151,14 @@ describe('DI AppProviders and Context Hooks (AppProviders.tsx)', () => {
       let productRepo: IProductRepository | null = null;
       let orderDispatcher: IOrderDispatcher | null = null;
       let preferenceRepo: IPreferenceRepository | null = null;
+      let authService: IAuthService | null = null;
 
       function GranularConsumer() {
         villageRepo = useVillageRepository();
         productRepo = useProductRepository();
         orderDispatcher = useOrderDispatcher();
         preferenceRepo = usePreferenceRepository();
+        authService = useAuthService();
         return React.createElement('span', null, 'ready');
       }
 
@@ -155,6 +171,7 @@ describe('DI AppProviders and Context Hooks (AppProviders.tsx)', () => {
       expect(productRepo).toBe(defaultContainer.productRepository);
       expect(orderDispatcher).toBe(defaultContainer.orderDispatcher);
       expect(preferenceRepo).toBe(defaultContainer.preferenceRepository);
+      expect(authService).toBe(defaultContainer.authService);
     });
   });
 
