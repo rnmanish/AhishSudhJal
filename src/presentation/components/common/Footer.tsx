@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback } from 'react';
+import Link from 'next/link';
 import {
   ArrowUp,
   Clock,
@@ -480,6 +481,39 @@ const footerStyles = `
     padding: 1.75rem 0 2rem;
     border-top: 1px solid var(--color-border-subtle, rgba(56, 189, 248, 0.14));
     background-color: rgba(2, 7, 16, 0.85);
+  }
+
+  .asj-footer__legal-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 1.25rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--color-border-subtle, rgba(56, 189, 248, 0.1));
+  }
+
+  @media (min-width: 768px) {
+    .asj-footer__legal-nav {
+      justify-content: flex-start;
+    }
+  }
+
+  .asj-footer__legal-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target-min, 44px);
+    font-size: 0.8125rem;
+    font-weight: var(--font-weight-medium, 500);
+    color: var(--color-text-secondary, #cbd5e1);
+    text-decoration: none;
+    transition: color var(--transition-fast, 150ms ease);
+  }
+
+  .asj-footer__legal-link:hover {
+    color: var(--color-primary-300, #bae6fd);
+    text-decoration: underline;
   }
 
   .asj-footer__bottom-inner {
@@ -995,12 +1029,32 @@ export function Footer({
   );
 
   // Bottom Copyright & Back-to-Top Bar
+  const legalNavElement = React.createElement(
+    'nav',
+    {
+      className: 'asj-footer__legal-nav',
+      'aria-label': t.legalPolicies.ui.navAriaLabel,
+    },
+      t.legalPolicies.items.map((policyRecord) =>
+        React.createElement(
+          Link,
+          {
+            key: policyRecord.slug,
+            href: policyRecord.path,
+            className: 'asj-footer__legal-link',
+          },
+        policyRecord.shortTitle
+        )
+      )
+    );
+
   const bottomBarElement = React.createElement(
     'div',
     { className: 'asj-footer__bottom' },
     React.createElement(
       'div',
       { className: 'asj-footer__container' },
+      legalNavElement,
       React.createElement(
         'div',
         { className: 'asj-footer__bottom-inner' },

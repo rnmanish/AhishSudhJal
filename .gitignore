@@ -114,3 +114,5 @@ ehthumbs_vista.db
 tmp/
 temp/
 scratch/
+.vercel
+.env*

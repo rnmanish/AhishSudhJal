@@ -559,5 +559,223 @@
     "metaDescription": "Fast doorstep delivery of 20L chilled and normal RO water jars in {village}, Siwan. Distance: {distance} km, Delivery SLA: {sla}. Call or WhatsApp: {phone}",
     "notFoundTitle": "Village Not Found | 404 | Ashish Sudh Jal",
     "notFoundDesc": "The are expanding our reach to reach your village soon.! Currently requested village was not found in our delivery coverage database. "
+  },
+  "legalPolicies": {
+    "ui": {
+      "backToHome": "Back to Home",
+      "navAriaLabel": "Legal & Policies",
+      "badgeText": "Ashish Sudh Jal • Legal & Customer Policies",
+      "lastUpdatedPrefix": "Last Updated",
+      "supportHeading": "Support & Grievance Redressal",
+      "whatsappQuestionTemplate": "Hello Ashish Sudh Jal, I have a question regarding your {title}."
+    },
+    "items": [
+      {
+        "slug": "privacy-policy",
+        "path": "/privacy-policy",
+        "title": "Privacy Policy",
+        "shortTitle": "Privacy Policy",
+        "metaDescription": "Privacy Policy for Ashish Sudh Jal (Sarsar, Siwan, Bihar). Learn how we handle customer contact details, WhatsApp orders, browser storage, and DPDP Act 2023 rights.",
+        "lastUpdated": "December 2026",
+        "summary": "Ashish Sudh Jal respects your privacy and handles your personal information in accordance with the Digital Personal Data Protection (DPDP) Act, 2023 of India. This policy explains what data we collect when you use our website, check village coverage, or book RO drinking water.",
+        "sections": [
+          {
+            "id": "information-we-collect",
+            "heading": "1. Information We Collect",
+            "paragraphs": [
+              "We collect only the minimum information required to coordinate doorstep RO water delivery across our service villages in Siwan district, Bihar."
+            ],
+            "bullets": [
+              "Booking & Contact Details: Your name, Indian mobile number, selected village, landmark/address, and jar quantity entered in the booking wizard.",
+              "Optional Account Authentication: If you choose to sign in, authentication credentials and session tokens are managed securely via Supabase Auth.",
+              "Device & Preference Storage: Your selected display language (Hindi or English) is stored locally in your browser via localStorage so the site remembers your preference.",
+              "TDS Checker Input: Any TDS (PPM) value you enter in the TDS Analyzer is processed locally in your browser and is not sold or shared with third-party advertisers."
+            ]
+          },
+          {
+            "id": "how-we-use-data",
+            "heading": "2. How We Use Your Information",
+            "paragraphs": [
+              "Your details are used strictly to deliver water, manage jar deposits, and respond to support requests."
+            ],
+            "bullets": [
+              "Confirming and fulfilling one-time, recurring, packaged bottle, or event water orders.",
+              "Contacting you by phone or WhatsApp regarding delivery arrival, route delays, or jar pickup.",
+              "Maintaining accurate records of refundable ₹150 jar security deposits."
+            ]
+          },
+          {
+            "id": "whatsapp-and-third-parties",
+            "heading": "3. WhatsApp Order Dispatch & Third-Party Services",
+            "paragraphs": [
+              "When you submit an order through our booking wizard, our website generates a pre-filled WhatsApp message directed to our official plant number (+91 82358 82384). Once redirected to WhatsApp, your communication is governed by WhatsApp’s own privacy policy and terms.",
+              "We do not sell, rent, or trade your phone number or home address to marketing agencies or unrelated third parties."
+            ],
+            "bullets": []
+          },
+          {
+            "id": "your-rights-and-grievance",
+            "heading": "4. Your Rights & Grievance Redressal",
+            "paragraphs": [
+              "Under the DPDP Act, 2023, you have the right to request access to, correction of, or deletion of your contact and delivery records held by Ashish Sudh Jal (subject to settling any active jar deposit balances).",
+              "To exercise these rights or raise a privacy concern, contact our Plant Manager / Grievance Desk at +91 82358 82384 or visit our plant at Village + Post Office - Sarsar, Ward No-1, Dist - Siwan, Bihar - 841226 (6:00 AM – 8:00 PM daily)."
+            ],
+            "bullets": []
+          }
+        ]
+      },
+      {
+        "slug": "terms-and-conditions",
+        "path": "/terms-and-conditions",
+        "title": "Terms & Conditions",
+        "shortTitle": "Terms & Conditions",
+        "metaDescription": "Terms and Conditions for ordering 20L RO water jars, packaged bottles, and event water supply from Ashish Sudh Jal in Siwan, Bihar.",
+        "lastUpdated": "December 2026",
+        "summary": "By accessing this website or placing an order with Ashish Sudh Jal, you agree to these Terms & Conditions governing water supply, pricing, jar ownership, and website tools.",
+        "sections": [
+          {
+            "id": "service-scope",
+            "heading": "1. Service Scope & Eligibility",
+            "paragraphs": [
+              "Ashish Sudh Jal supplies RO purified drinking water across Sarsar and 15+ designated villages in Siwan district, Bihar. Orders outside our active coverage radius are subject to plant confirmation and availability."
+            ],
+            "bullets": []
+          },
+          {
+            "id": "pricing-and-orders",
+            "heading": "2. Pricing, Subscriptions & Order Acceptance",
+            "paragraphs": [
+              "Current standard rates displayed on our website apply at the time of booking:"
+            ],
+            "bullets": [
+              "20L Normal / Chilled RO Water Jar: ₹30 per jar for one-time orders, or ₹25 per jar (₹5 recurring discount) for active recurring customers.",
+              "Packaged Water Bottles (250ml / 500ml / 1L): Priced per carton/order as listed at booking.",
+              "Event / Wedding / Gathering Supply: Custom bulk pricing with zero security deposit on approved event bookings.",
+              "Order Confirmation: Submitting the booking form opens a WhatsApp order request. An order is considered confirmed once acknowledged by our plant dispatch team."
+            ]
+          },
+          {
+            "id": "jar-ownership-and-hygiene",
+            "heading": "3. Jar Ownership & Customer Care Responsibilities",
+            "paragraphs": [
+              "All 20L RO water jars and dispensers remain the property of Ashish Sudh Jal. Customers are granted temporary custody of jars against the refundable security deposit."
+            ],
+            "bullets": [
+              "Jars must be used strictly for storing drinking water supplied by Ashish Sudh Jal.",
+              "Do not fill jars with oil, milk, chemicals, or non-potable liquids, and do not expose jars to direct fire or sharp impacts.",
+              "Empty jars should be returned promptly during the next delivery cycle or upon pausing service."
+            ]
+          },
+          {
+            "id": "tds-tool-disclaimer",
+            "heading": "4. TDS Analyzer Disclaimer & Governing Law",
+            "paragraphs": [
+              "Our website includes an interactive TDS Quality Analyzer for educational guidance based on BIS/WHO drinking water TDS ranges. It does not test for bacteria, heavy metals, or chemical contaminants and does not replace a certified laboratory water test.",
+              "These Terms & Conditions are governed by the laws of India, with exclusive jurisdiction in the courts of Siwan, Bihar."
+            ],
+            "bullets": []
+          }
+        ]
+      },
+      {
+        "slug": "refund-and-deposit-policy",
+        "path": "/refund-and-deposit-policy",
+        "title": "Jar Deposit & Refund Policy",
+        "shortTitle": "Deposit & Refund Policy",
+        "metaDescription": "Clear rules for the ₹150 refundable 20L RO water jar security deposit, damaged jar deductions, event supply, and order cancellations at Ashish Sudh Jal.",
+        "lastUpdated": "December 2026",
+        "summary": "We believe in transparent, hassle-free security deposits. Every ₹150 jar deposit is 100% refundable when you close or pause your service and return our jars in reusable condition.",
+        "sections": [
+          {
+            "id": "security-deposit-amount",
+            "heading": "1. ₹150 Refundable Jar Security Deposit",
+            "paragraphs": [
+              "A refundable security deposit of ₹150 per 20L jar is collected on your first regular home or commercial jar order. This deposit covers the food-grade polycarbonate/PET jar asset while it is in your custody.",
+              "For approved Event, Wedding, and Social Gathering bulk orders, we offer zero security deposit on jars and dispensers, subject to timely post-event return."
+            ],
+            "bullets": []
+          },
+          {
+            "id": "deposit-refund-process",
+            "heading": "2. How to Claim Your Deposit Refund",
+            "paragraphs": [
+              "To discontinue service and claim your security deposit refund, notify us via WhatsApp or call +91 82358 82384."
+            ],
+            "bullets": [
+              "Our delivery staff will collect all empty jars from your doorstep during the next route cycle (within 24–48 hours).",
+              "Once jars are inspected for physical integrity and cleanliness, the ₹150 per jar deposit is refunded immediately via Cash or UPI after adjusting any unpaid water bill."
+            ]
+          },
+          {
+            "id": "damage-and-loss",
+            "heading": "3. Damaged, Contaminated, or Unreturned Jars",
+            "paragraphs": [
+              "Normal wear and tear from regular drinking-water use is fully covered by us and will never be deducted from your deposit.",
+              "However, if a jar is cracked, broken, lost, or contaminated with non-water substances (such as oil, paint, or chemicals) making it unsafe for food-grade reuse, the ₹150 deposit for that jar will be forfeited to cover replacement."
+            ],
+            "bullets": []
+          },
+          {
+            "id": "order-cancellations",
+            "heading": "4. Order Cancellations & Quality Replacement",
+            "paragraphs": [
+              "Daily or one-time jar orders can be cancelled free of charge before the delivery vehicle departs from the Sarsar plant.",
+              "Event bulk orders should be cancelled or modified at least 24 hours before the scheduled event delivery time.",
+              "If you ever receive a leaking jar or damaged seal, report it immediately on +91 82358 82384—we will replace the jar free of charge at the earliest."
+            ],
+            "bullets": []
+          }
+        ]
+      },
+      {
+        "slug": "delivery-policy",
+        "path": "/delivery-policy",
+        "title": "Delivery Policy",
+        "shortTitle": "Delivery Policy",
+        "metaDescription": "Doorstep RO water delivery timings, 15-village Siwan coverage, free delivery terms, and bulk event dispatch policy for Ashish Sudh Jal.",
+        "lastUpdated": "December 2026",
+        "summary": "We provide fast, free doorstep delivery from our Sarsar RO water plant across 15+ villages in Siwan district, operating 7 days a week from 6:00 AM to 8:00 PM.",
+        "sections": [
+          {
+            "id": "service-hours-and-sla",
+            "heading": "1. Operating Hours & Delivery Timelines",
+            "paragraphs": [
+              "Our plant and delivery fleet operate daily from 6:00 AM to 8:00 PM (including Sundays and most local holidays)."
+            ],
+            "bullets": [
+              "Sarsar & Nearby Hubs: Typical delivery within 30 to 45 minutes of order confirmation.",
+              "Surrounding Siwan Villages: Typical delivery within 45 minutes to 2 hours depending on route schedule and distance.",
+              "Orders placed after 7:30 PM may be scheduled for early morning delivery the next day starting at 6:00 AM."
+            ]
+          },
+          {
+            "id": "free-doorstep-delivery",
+            "heading": "2. Free Doorstep Delivery Conditions",
+            "paragraphs": [
+              "Doorstep delivery is free across all 15 listed villages in our coverage area for standard 20L RO water jar orders.",
+              "Delivery is provided to the ground-floor entrance or accessible courtyard of your home or shop. If upper-floor carry-up is requested where no lift is available, please coordinate with our delivery team in advance."
+            ],
+            "bullets": []
+          },
+          {
+            "id": "missed-delivery-and-weather",
+            "heading": "3. Unavailable Customer & Weather Delays",
+            "paragraphs": [
+              "If no one is available at your address when our delivery vehicle arrives, our driver will call your registered mobile number. If unreachable, the order will be re-attempted on the next route slot.",
+              "During heavy monsoon rain, waterlogging, road blockages, or local festivals, delivery times may vary slightly. We will inform you proactively via call or WhatsApp."
+            ],
+            "bullets": []
+          },
+          {
+            "id": "event-bulk-delivery",
+            "heading": "4. Event, Wedding & Bulk Delivery Scheduling",
+            "paragraphs": [
+              "For weddings, parties, and large community gatherings, please book at least 24 to 48 hours in advance so we can reserve chilled/normal jars, dispensers, and dedicated vehicle dispatch."
+            ],
+            "bullets": []
+          }
+        ]
+      }
+    ]
   }
 }

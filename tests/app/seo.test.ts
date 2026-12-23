@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import sitemap from '../../src/app/sitemap';
 import robots from '../../src/app/robots';
 import { VILLAGES } from '../../src/infrastructure/config/villages.data';
+import { hindiDict } from '../../src/locales';
 import { getSiteBaseUrl } from '../../src/infrastructure/config/site.config';
 
 describe('Search Engine Optimization Routes (sitemap.ts & robots.ts)', () => {
@@ -42,36 +43,50 @@ describe('Search Engine Optimization Routes (sitemap.ts & robots.ts)', () => {
 
       const generatedSitemap = sitemap();
 
-      // Total URLs = 1 (homepage) + 15 (villages) = 16 entries
-      expect(generatedSitemap.length).toBe(1 + VILLAGES.length);
-
-      const rootPage = generatedSitemap.find(
-        (entry) => entry.url === `${expectedBaseUrl}/`
+      // Total URLs = 1 (homepage) + 4 (legal policies) + 15 (villages) = 20 entries
+      expect(generatedSitemap.length).toBe(
+        1 + hindiDict.legalPolicies.items.length + VILLAGES.length
       );
-      expect(rootPage).toBeDefined();
-      expect(rootPage?.priority).toBe(1.0);
-      expect(rootPage?.changeFrequency).toBe('daily');
-      expect(rootPage?.lastModified).toBeInstanceOf(Date);
 
-      // Verify every village is represented
-      for (const village of VILLAGES) {
-        const expectedUrl = `${expectedBaseUrl}/delivery/siwan/${village.id}`;
-        const villagePage = generatedSitemap.find(
-          (entry) => entry.url === expectedUrl
-        );
+        for (const policyRecord of hindiDict.legalPolicies.items) {
+          const expectedPolicyUrl = `${expectedBaseUrl}${policyRecord.path}`;
+          const policyEntry = generatedSitemap.find(
+            (entry) => entry.url === expectedPolicyUrl
+          );
 
-        expect(villagePage).toBeDefined();
-        expect(villagePage?.url).toBe(expectedUrl);
-        expect(villagePage?.changeFrequency).toBe('weekly');
-        expect(villagePage?.lastModified).toBeInstanceOf(Date);
-
-        if (village.isPlantLocation) {
-          expect(villagePage?.priority).toBe(0.9);
-        } else {
-          expect(villagePage?.priority).toBe(0.8);
+          expect(policyEntry).toBeDefined();
+          expect(policyEntry?.changeFrequency).toBe('monthly');
+          expect(policyEntry?.priority).toBe(0.5);
+          expect(policyEntry?.lastModified).toBeInstanceOf(Date);
         }
-      }
-    });
+
+        const rootPage = generatedSitemap.find(
+          (entry) => entry.url === `${expectedBaseUrl}/`
+        );
+        expect(rootPage).toBeDefined();
+        expect(rootPage?.priority).toBe(1.0);
+        expect(rootPage?.changeFrequency).toBe('daily');
+        expect(rootPage?.lastModified).toBeInstanceOf(Date);
+
+        // Verify every village is represented
+        for (const village of VILLAGES) {
+          const expectedUrl = `${expectedBaseUrl}/delivery/siwan/${village.id}`;
+          const villagePage = generatedSitemap.find(
+            (entry) => entry.url === expectedUrl
+          );
+
+          expect(villagePage).toBeDefined();
+          expect(villagePage?.url).toBe(expectedUrl);
+          expect(villagePage?.changeFrequency).toBe('weekly');
+          expect(villagePage?.lastModified).toBeInstanceOf(Date);
+
+          if (village.isPlantLocation) {
+            expect(villagePage?.priority).toBe(0.9);
+          } else {
+            expect(villagePage?.priority).toBe(0.8);
+          }
+        }
+      });
 
     it('should reflect Vercel production URL in sitemap entries when VERCEL_PROJECT_PRODUCTION_URL is set', () => {
       process.env.VERCEL_PROJECT_PRODUCTION_URL = 'my-water-app.vercel.app';

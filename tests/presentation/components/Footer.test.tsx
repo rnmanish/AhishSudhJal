@@ -254,4 +254,30 @@ describe('Footer Component (src/presentation/components/common/Footer.tsx)', () 
       expect(htmlMarkup).not.toContain('बांसोपाली');
     });
   });
+
+  describe('Legal & Policy Links', () => {
+    it('should render all four legal policy links in Hindi', () => {
+      const htmlMarkup = renderFooterWithLanguage('hi');
+
+      expect(htmlMarkup).toContain('asj-footer__legal-nav');
+        for (const policyRecord of hindiDict.legalPolicies.items) {
+          expect(htmlMarkup).toContain(`href="${policyRecord.path}"`);
+          expect(htmlMarkup).toContain(
+          escapeHtmlEntities(policyRecord.shortTitle)
+          );
+        }
+      });
+
+    it('should render all four legal policy links in English', () => {
+      const htmlMarkup = renderFooterWithLanguage('en');
+
+      expect(htmlMarkup).toContain('asj-footer__legal-nav');
+        for (const policyRecord of englishDict.legalPolicies.items) {
+          expect(htmlMarkup).toContain(`href="${policyRecord.path}"`);
+          expect(htmlMarkup).toContain(
+          escapeHtmlEntities(policyRecord.shortTitle)
+          );
+        }
+      });
+  });
 });

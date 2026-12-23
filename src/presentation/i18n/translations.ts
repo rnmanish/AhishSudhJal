@@ -103,6 +103,42 @@ export interface VillageDeliveryTranslations {
   readonly notFoundDesc: string;
 }
 
+export type LegalPolicySlug =
+  | 'privacy-policy'
+  | 'terms-and-conditions'
+  | 'refund-and-deposit-policy'
+  | 'delivery-policy';
+
+export interface LegalPolicySectionTranslation {
+  readonly id: string;
+  readonly heading: string;
+  readonly paragraphs: readonly string[];
+  readonly bullets: readonly string[];
+}
+
+export interface LegalPolicyTranslationItem {
+  readonly slug: string;
+  readonly path: string;
+  readonly title: string;
+  readonly shortTitle: string;
+  readonly metaDescription: string;
+  readonly lastUpdated: string;
+  readonly summary: string;
+  readonly sections: readonly LegalPolicySectionTranslation[];
+}
+
+export interface LegalPoliciesTranslations {
+  readonly ui: {
+    readonly backToHome: string;
+    readonly navAriaLabel: string;
+    readonly badgeText: string;
+    readonly lastUpdatedPrefix: string;
+    readonly supportHeading: string;
+    readonly whatsappQuestionTemplate: string;
+  };
+  readonly items: readonly LegalPolicyTranslationItem[];
+}
+
 export interface AppTranslations {
   readonly meta: {
     readonly title: string;
@@ -372,6 +408,7 @@ export interface AppTranslations {
     readonly languageToggle: string;
   };
   readonly villageDelivery: VillageDeliveryTranslations;
+  readonly legalPolicies: LegalPoliciesTranslations;
 }
 
 export type Translations = AppTranslations;
@@ -482,6 +519,7 @@ function buildTranslations(lang: SupportedLanguage): AppTranslations {
     },
     common: dict.common,
     villageDelivery: dict.villageDelivery,
+    legalPolicies: dict.legalPolicies,
   };
 }
 
@@ -502,6 +540,21 @@ export function getTranslations(lang: SupportedLanguage | string): AppTranslatio
     return translations[lang];
   }
   return translations[DEFAULT_LANGUAGE];
+}
+
+export function findLegalPolicyBySlug(
+  policies: readonly LegalPolicyTranslationItem[],
+  policySlug: LegalPolicySlug
+): LegalPolicyTranslationItem {
+  const matchedPolicy = policies.find(
+    (policyItem) => policyItem.slug === policySlug
+  );
+
+  if (!matchedPolicy) {
+    throw new Error(`Unknown legal policy slug: ${policySlug}`);
+  }
+
+  return matchedPolicy;
 }
 
 /**

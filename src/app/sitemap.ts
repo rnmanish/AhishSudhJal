@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { VILLAGES } from '../infrastructure/config/villages.data';
+import { hindiDict } from '../locales';
 import { getSiteBaseUrl } from '../infrastructure/config/site.config';
 
 /**
@@ -26,5 +27,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: village.isPlantLocation ? 0.9 : 0.8,
   }));
 
-  return [rootEntry, ...villageEntries];
+  // Legal & policy pages
+  const legalEntries: MetadataRoute.Sitemap = hindiDict.legalPolicies.items.map(
+    (policyRecord) => ({
+      url: `${baseUrl}${policyRecord.path}`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    })
+  );
+
+  return [rootEntry, ...legalEntries, ...villageEntries];
 }
