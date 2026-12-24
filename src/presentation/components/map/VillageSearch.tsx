@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import type { VillageCoverage } from '../../../core/domain/entities/VillageCoverage';
 import { useVillageChecker } from '../../hooks/useVillageChecker';
+import { PLANT_MAP_URLS } from '../../../infrastructure/config/site.config';
 import { useLanguage } from '../../i18n/useLanguage';
 
 export interface VillageSearchProps {
@@ -1155,7 +1156,7 @@ export function VillageSearch({
         React.createElement(
           'a',
           {
-            href: 'https://www.google.com/maps/search/?api=1&query=Ashish+Sudh+Jal+Sarsar+Siwan+Bihar',
+            href: PLANT_MAP_URLS.searchUrl,
             target: '_blank',
             rel: 'noopener noreferrer',
             className: 'asj-village-search__directions-btn',

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { englishDict, hindiDict } from '../locales';
 import { AppProviders } from '../infrastructure/di/AppProviders';
-import { getSiteBaseUrl } from '../infrastructure/config/site.config';
+import { getSiteBaseUrl, PLANT_COORDINATES } from '../infrastructure/config/site.config';
 
 const siteBaseUrl = getSiteBaseUrl();
 
@@ -60,8 +60,8 @@ const localBusinessStructuredData = {
   },
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: 26.2235,
-    longitude: 84.3567,
+    latitude: PLANT_COORDINATES.latitude,
+    longitude: PLANT_COORDINATES.longitude,
   },
   openingHoursSpecification: [
     {

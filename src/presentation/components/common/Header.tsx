@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
+import Image from 'next/image';
 import {
-  Droplet,
   Globe,
   Menu,
   MessageCircle,
@@ -102,6 +102,7 @@ const headerStyles = `
     width: 42px;
     height: 42px;
     border-radius: var(--radius-md, 12px);
+    overflow: hidden;
     background: linear-gradient(135deg, rgba(14, 165, 233, 0.25) 0%, rgba(6, 182, 212, 0.15) 100%);
     border: 1px solid var(--color-border-medium, rgba(56, 189, 248, 0.28));
     display: flex;
@@ -113,14 +114,17 @@ const headerStyles = `
                 box-shadow var(--transition-fast, 150ms ease);
   }
 
+  .asj-header__logo-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
   .asj-header__brand:hover .asj-header__logo-icon {
     transform: scale(1.05);
     color: var(--color-accent-aqua, #00e5ff);
     box-shadow: 0 0 16px rgba(0, 229, 255, 0.35);
-  }
-
-  .asj-icon-droplet {
-    filter: drop-shadow(0 2px 4px rgba(14, 165, 233, 0.4));
   }
 
   .asj-header__brand-text {
@@ -654,7 +658,14 @@ export function Header({
       React.createElement(
       'div',
       {className: 'asj-header__logo-icon', 'aria-hidden': true },
-      React.createElement(Droplet, {className: 'asj-icon-droplet', size: 24 })
+      React.createElement(Image, {
+        src: '/logo.png',
+        alt: '',
+        width: 42,
+        height: 42,
+        className: 'asj-header__logo-image',
+        priority: true,
+      })
       ),
       React.createElement(
       'div',

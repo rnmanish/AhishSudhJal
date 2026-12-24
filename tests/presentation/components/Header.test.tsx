@@ -58,7 +58,7 @@ describe('Header Component (src/presentation/components/common/Header.tsx)', () 
       expect(htmlMarkup).toContain('href="#top"');
       expect(htmlMarkup).toContain(hindiDict.brand.name);
       expect(htmlMarkup).toContain('सरसर, सिवान (बिहार)');
-      expect(htmlMarkup).toContain('asj-icon-droplet');
+      expect(htmlMarkup).toContain('asj-header__logo-image');
     });
 
     it('should render desktop navigation links with correct Hindi copy', () => {
@@ -201,6 +201,13 @@ describe('Header Component (src/presentation/components/common/Header.tsx)', () 
       expect(htmlMarkup).toContain('--touch-target-min');
       expect(htmlMarkup).toContain('@media (min-width: 1024px)');
       expect(htmlMarkup).toContain('backdrop-filter: blur');
+    });
+
+    it('should render the public brand logo image in the header', () => {
+      const htmlMarkup = renderHeaderWithLanguage('hi');
+
+      expect(htmlMarkup).toContain('asj-header__logo-image');
+      expect(htmlMarkup).toContain('logo.png');
     });
   });
 });

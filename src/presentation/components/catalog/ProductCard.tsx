@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
+import Image from 'next/image';
 import {
   ArrowRight,
   CheckCircle2,
@@ -120,6 +121,29 @@ const productCardStyles = `
     border: 1px solid rgba(56, 189, 248, 0.2);
     padding: 0.25rem 0.5rem;
     border-radius: var(--radius-sm, 6px);
+  }
+
+  .asj-product-card__media {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    padding: 0.5rem;
+    box-sizing: border-box;
+    margin-bottom: 1rem;
+    border-radius: var(--radius-md, 12px);
+    overflow: hidden;
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .asj-product-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
   }
 
   /* ==========================================================================
@@ -341,9 +365,16 @@ export function ProductCard({
   isFeatured = false,
 }: ProductCardProps): JSX.Element {
   const { isHindi, language, t: currentTranslations } = useLanguage();
+  const [hasImageError, setHasImageError] = useState<boolean>(false);
 
   const productId = product.getId();
   const productCategory = product.getCategory();
+  const productImagePath = product.getImagePath();
+  const shouldRenderImage = Boolean(productImagePath) && !hasImageError;
+
+  const handleImageError = useCallback((): void => {
+    setHasImageError(true);
+  }, []);
 
   // Determine card specific icons and details
   const cardIconComponent = useMemo(() => {
@@ -485,6 +516,22 @@ export function ProductCard({
         categoryTagText
       )
     ),
+
+    // Product Image Media (falls back gracefully if asset is not yet added)
+    shouldRenderImage && productImagePath
+      ? React.createElement(
+          'div',
+          { className: 'asj-product-card__media' },
+          React.createElement(Image, {
+            src: productImagePath,
+            alt: product.getName(language),
+            width: 320,
+            height: 160,
+            className: 'asj-product-card__image',
+            onError: handleImageError,
+          })
+        )
+      : null,
 
     // Body: Title + Description
     React.createElement(

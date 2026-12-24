@@ -280,4 +280,13 @@ describe('Footer Component (src/presentation/components/common/Footer.tsx)', () 
         }
       });
   });
+
+  describe('Brand Logo Rendering', () => {
+    it('should render the public brand logo image in the footer', () => {
+      const htmlMarkup = renderFooterWithLanguage('hi');
+
+      expect(htmlMarkup).toContain('asj-footer__brand-logo');
+      expect(htmlMarkup).toContain('logo.png');
+    });
+  });
 });

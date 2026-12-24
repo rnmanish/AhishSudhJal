@@ -1,5 +1,18 @@
 const DEFAULT_LOCAL_SITE_URL = 'http://localhost:3000';
 
+export const PLANT_COORDINATES = {
+  latitude: 26.29049143297901,
+  longitude: 84.35292308730736,
+} as const;
+
+const plantCoordinatePair = `${PLANT_COORDINATES.latitude},${PLANT_COORDINATES.longitude}`;
+
+export const PLANT_MAP_URLS = {
+  embedUrl: `https://maps.google.com/maps?q=${plantCoordinatePair}&t=&z=15&ie=UTF8&iwloc=&output=embed`,
+  directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${plantCoordinatePair}`,
+  searchUrl: `https://www.google.com/maps/search/?api=1&query=${plantCoordinatePair}`,
+} as const;
+
 /**
  * Normalizes a raw URL or hostname string into a canonical origin without a trailing slash.
  * Returns null when the input is empty or cannot form a valid URL.

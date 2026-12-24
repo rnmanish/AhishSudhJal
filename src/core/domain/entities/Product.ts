@@ -15,6 +15,7 @@ export interface ProductProps {
   isAvailable: boolean;
   description: string;
   descriptionHindi: string;
+  imagePath?: string;
 }
 
 export class Product {
@@ -66,6 +67,10 @@ export class Product {
 
   public getDescription(lang: 'hi' | 'en' = 'hi'): string {
     return lang === 'hi' ? this.props.descriptionHindi : this.props.description;
+  }
+
+  public getImagePath(): string | undefined {
+    return this.props.imagePath;
   }
 
   public getUnitPrice(isRecurring: boolean): Money | null {

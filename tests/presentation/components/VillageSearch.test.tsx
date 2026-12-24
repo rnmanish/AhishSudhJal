@@ -82,7 +82,7 @@ describe('VillageSearch Component (src/presentation/components/map/VillageSearch
       expect(htmlMarkup).toContain(hindiDict.map.getDirectionsBtn);
       expect(htmlMarkup).toContain(hindiDict.map.callPlantBtn);
       expect(htmlMarkup).toContain('href="tel:8235882384"');
-      expect(htmlMarkup).toContain('https://www.google.com/maps/search/?api=1&amp;query=Ashish+Sudh+Jal+Sarsar+Siwan+Bihar');
+      expect(htmlMarkup).toContain('https://www.google.com/maps/search/?api=1&amp;query=26.29049143297901,84.35292308730736');
     });
   });
 

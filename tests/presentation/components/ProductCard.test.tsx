@@ -218,5 +218,15 @@ describe('ProductCard Component (src/presentation/components/catalog/ProductCard
       expect(htmlMarkup).toContain('href="#booking"');
       expect(htmlMarkup).toContain('asj-product-card__btn--wizard');
     });
+
+    it('should render product media image when product has an imagePath', () => {
+      const htmlMarkup = renderProductCardWithLanguage('hi', {
+        product: normalJarProduct,
+      });
+
+      expect(htmlMarkup).toContain('asj-product-card__media');
+      expect(htmlMarkup).toContain('asj-product-card__image');
+      expect(htmlMarkup).toContain('jar-normal.png');
+    });
   });
 });

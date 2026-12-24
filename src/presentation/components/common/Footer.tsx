@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowUp,
@@ -234,6 +235,7 @@ const footerStyles = `
     width: 44px;
     height: 44px;
     border-radius: var(--radius-md, 12px);
+    overflow: hidden;
     background: linear-gradient(135deg, rgba(14, 165, 233, 0.28) 0%, rgba(6, 182, 212, 0.16) 100%);
     border: 1px solid var(--color-border-medium, rgba(56, 189, 248, 0.28));
     display: flex;
@@ -242,6 +244,13 @@ const footerStyles = `
     color: var(--color-accent-aqua, #00e5ff);
     box-shadow: 0 0 14px rgba(14, 165, 233, 0.25);
     transition: transform var(--transition-fast, 150ms ease);
+  }
+
+  .asj-footer__brand-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   .asj-footer__brand-header:hover .asj-footer__brand-icon {
@@ -772,8 +781,14 @@ export function Footer({
       },
       React.createElement(
         'div',
-        { className: 'asj-footer__brand-icon' },
-        React.createElement(Droplets, { size: 24, 'aria-hidden': true })
+        { className: 'asj-footer__brand-icon', 'aria-hidden': true },
+        React.createElement(Image, {
+          src: '/logo.png',
+          alt: '',
+          width: 44,
+          height: 44,
+          className: 'asj-footer__brand-logo',
+        })
       ),
       React.createElement(
         'div',

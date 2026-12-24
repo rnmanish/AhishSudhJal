@@ -24,6 +24,7 @@ export class StaticProductRepository implements IProductRepository {
             isAvailable: record.isAvailable,
             description: record.description,
             descriptionHindi: record.descriptionHindi,
+            imagePath: record.imagePath,
           })
       )
     );

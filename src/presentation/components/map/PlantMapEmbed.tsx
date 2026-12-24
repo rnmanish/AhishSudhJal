@@ -12,6 +12,7 @@ import {
   Sparkles,
   Truck,
 } from 'lucide-react';
+import { PLANT_MAP_URLS } from '../../../infrastructure/config/site.config';
 import { useLanguage } from '../../i18n/useLanguage';
 
 export interface PlantMapEmbedProps {
@@ -554,12 +555,10 @@ export function PlantMapEmbed({
   const { isHindi, t: currentTranslations } = useLanguage();
 
   // Directions destination URL (Google Maps navigation intent)
-  const directionsUrl =
-    'https://www.google.com/maps/dir/?api=1&destination=Ashish+Sudh+Jal+Sarsar+Siwan+Bihar+841226';
+  const directionsUrl = PLANT_MAP_URLS.directionsUrl;
 
   // Embed URL for standard Google Maps iframe
-  const embedIframeUrl =
-    'https://maps.google.com/maps?q=Ashish+Sudh+Jal,+Sarsar,+Siwan,+Bihar+841226&t=&z=15&ie=UTF8&iwloc=&output=embed';
+  const embedIframeUrl = PLANT_MAP_URLS.embedUrl;
 
   const telephoneNumber = currentTranslations.brand.hotlineNumber || '8235882384';
 
@@ -665,30 +664,30 @@ export function PlantMapEmbed({
   // Column 1: Embed Wrapper & Pin Overlay
   const pinOverlayElement = showPinOverlay
     ? React.createElement(
+      'div',
+      { className: 'asj-plant-map__pin-overlay' },
+      React.createElement(
         'div',
-        { className: 'asj-plant-map__pin-overlay' },
+        { className: 'asj-plant-map__pin-icon-wrap' },
+        React.createElement('div', { className: 'asj-plant-map__pin-pulse' }),
+        React.createElement(MapPin, { size: 20, 'aria-hidden': true })
+      ),
+      React.createElement(
+        'div',
+        { className: 'asj-plant-map__pin-details' },
         React.createElement(
-          'div',
-          { className: 'asj-plant-map__pin-icon-wrap' },
-          React.createElement('div', { className: 'asj-plant-map__pin-pulse' }),
-          React.createElement(MapPin, { size: 20, 'aria-hidden': true })
+          'span',
+          { className: 'asj-plant-map__pin-title' },
+          currentTranslations.map.plantTitle
         ),
         React.createElement(
-          'div',
-          { className: 'asj-plant-map__pin-details' },
-          React.createElement(
-            'span',
-            { className: 'asj-plant-map__pin-title' },
-            currentTranslations.map.plantTitle
-          ),
-          React.createElement(
-            'span',
-            { className: 'asj-plant-map__pin-subtitle' },
-            React.createElement('span', { className: 'asj-plant-map__pin-dot' }),
-            isHindi ? 'सरसर मुख्य प्लांट (सिवान)' : 'Sarsar Central Plant, Siwan'
-          )
+          'span',
+          { className: 'asj-plant-map__pin-subtitle' },
+          React.createElement('span', { className: 'asj-plant-map__pin-dot' }),
+          isHindi ? 'सरसर मुख्य प्लांट (सिवान)' : 'Sarsar Central Plant, Siwan'
         )
       )
+    )
     : null;
 
   const iframeElement = React.createElement('iframe', {
@@ -774,35 +773,35 @@ export function PlantMapEmbed({
   // Operating Hours Detail
   const hoursItemElement = showOperatingHours
     ? React.createElement(
+      'div',
+      { className: 'asj-plant-map__detail-item' },
+      React.createElement(
         'div',
-        { className: 'asj-plant-map__detail-item' },
+        { className: 'asj-plant-map__detail-icon-wrap' },
+        React.createElement(Clock, { size: 20, 'aria-hidden': true })
+      ),
+      React.createElement(
+        'div',
+        { className: 'asj-plant-map__detail-content' },
         React.createElement(
-          'div',
-          { className: 'asj-plant-map__detail-icon-wrap' },
-          React.createElement(Clock, { size: 20, 'aria-hidden': true })
+          'span',
+          { className: 'asj-plant-map__detail-label' },
+          currentTranslations.map.openingHoursTitle
         ),
         React.createElement(
-          'div',
-          { className: 'asj-plant-map__detail-content' },
-          React.createElement(
-            'span',
-            { className: 'asj-plant-map__detail-label' },
-            currentTranslations.map.openingHoursTitle
-          ),
-          React.createElement(
-            'p',
-            { className: 'asj-plant-map__detail-value' },
-            currentTranslations.map.openingHours
-          ),
-          React.createElement(
-            'span',
-            { className: 'asj-plant-map__detail-subtext' },
-            isHindi
-              ? 'प्रातः 6 बजे से रात्रि 8 बजे तक (सोमवार - रविवार)'
-              : 'Daily 6:00 AM – 8:00 PM (Monday – Sunday)'
-          )
+          'p',
+          { className: 'asj-plant-map__detail-value' },
+          currentTranslations.map.openingHours
+        ),
+        React.createElement(
+          'span',
+          { className: 'asj-plant-map__detail-subtext' },
+          isHindi
+            ? 'प्रातः 6 बजे से रात्रि 8 बजे तक (सोमवार - रविवार)'
+            : 'Daily 6:00 AM – 8:00 PM (Monday – Sunday)'
         )
       )
+    )
     : null;
 
   // Phone Detail
@@ -880,55 +879,55 @@ export function PlantMapEmbed({
   // Actions
   const actionsElement = showContactButtons
     ? React.createElement(
-        'div',
-        { className: 'asj-plant-map__actions' },
-        React.createElement(
-          'a',
-          {
-            href: directionsUrl,
-            target: '_blank',
-            rel: 'noopener noreferrer',
-            onClick: handleDirectionsClick,
-            className: 'asj-plant-map__btn asj-plant-map__btn--primary',
-          },
-          React.createElement(Navigation, { size: 16, 'aria-hidden': true }),
-          React.createElement('span', null, currentTranslations.map.getDirectionsBtn),
-          React.createElement(ExternalLink, { size: 14, 'aria-hidden': true })
-        ),
-        React.createElement(
-          'a',
-          {
-            href: `tel:${telephoneNumber}`,
-            onClick: handleCallClick,
-            className: 'asj-plant-map__btn asj-plant-map__btn--secondary',
-          },
-          React.createElement(Phone, { size: 16, 'aria-hidden': true }),
-          React.createElement('span', null, currentTranslations.map.callPlantBtn)
-        ),
-        React.createElement(
-          'a',
-          {
-            href: whatsappInquiryUrl,
-            target: '_blank',
-            rel: 'noopener noreferrer',
-            onClick: handleWhatsAppClick,
-            className: 'asj-plant-map__btn asj-plant-map__btn--whatsapp',
-          },
-          React.createElement(MessageCircle, { size: 16, 'aria-hidden': true }),
-          React.createElement('span', null, 'WhatsApp')
-        )
+      'div',
+      { className: 'asj-plant-map__actions' },
+      React.createElement(
+        'a',
+        {
+          href: directionsUrl,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          onClick: handleDirectionsClick,
+          className: 'asj-plant-map__btn asj-plant-map__btn--primary',
+        },
+        React.createElement(Navigation, { size: 16, 'aria-hidden': true }),
+        React.createElement('span', null, currentTranslations.map.getDirectionsBtn),
+        React.createElement(ExternalLink, { size: 14, 'aria-hidden': true })
+      ),
+      React.createElement(
+        'a',
+        {
+          href: `tel:${telephoneNumber}`,
+          onClick: handleCallClick,
+          className: 'asj-plant-map__btn asj-plant-map__btn--secondary',
+        },
+        React.createElement(Phone, { size: 16, 'aria-hidden': true }),
+        React.createElement('span', null, currentTranslations.map.callPlantBtn)
+      ),
+      React.createElement(
+        'a',
+        {
+          href: whatsappInquiryUrl,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          onClick: handleWhatsAppClick,
+          className: 'asj-plant-map__btn asj-plant-map__btn--whatsapp',
+        },
+        React.createElement(MessageCircle, { size: 16, 'aria-hidden': true }),
+        React.createElement('span', null, 'WhatsApp')
       )
+    )
     : null;
 
   const cardElement = showAddressCard
     ? React.createElement(
-        'div',
-        { className: 'asj-plant-map__card' },
-        cardHeaderElement,
-        detailsListElement,
-        featuresStripElement,
-        actionsElement
-      )
+      'div',
+      { className: 'asj-plant-map__card' },
+      cardHeaderElement,
+      detailsListElement,
+      featuresStripElement,
+      actionsElement
+    )
     : null;
 
   const gridElement = React.createElement(

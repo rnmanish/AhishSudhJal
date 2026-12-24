@@ -235,5 +235,12 @@ describe('HeroSection Component (src/presentation/components/hero/HeroSection.ts
       expect(htmlMarkup).toContain('.asj-hero__delivery-badge');
       expect(htmlMarkup).toContain('@keyframes asj-pulse-live');
     });
+
+    it('should render the 20L jar showcase image in the hero visual card', () => {
+      const htmlMarkup = renderHeroWithLanguage('hi');
+
+      expect(htmlMarkup).toContain('asj-hero__jar-image');
+      expect(htmlMarkup).toContain('jar-normal.png');
+    });
   });
 });

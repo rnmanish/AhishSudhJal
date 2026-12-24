@@ -44,6 +44,7 @@ export const DEFAULT_CATALOG_PRODUCTS: readonly Product[] = Object.freeze(
         isAvailable: record.isAvailable,
         description: record.description,
         descriptionHindi: record.descriptionHindi,
+        imagePath: record.imagePath,
       })
   )
 );

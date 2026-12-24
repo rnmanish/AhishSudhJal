@@ -70,7 +70,7 @@ describe('PlantMapEmbed Component (src/presentation/components/map/PlantMapEmbed
       const htmlMarkup = renderMapWithLanguage('hi');
 
       expect(htmlMarkup).toContain('<iframe');
-      expect(htmlMarkup).toContain('src="https://maps.google.com/maps?q=Ashish+Sudh+Jal,+Sarsar,+Siwan,+Bihar+841226&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"');
+      expect(htmlMarkup).toContain('src="https://maps.google.com/maps?q=26.29049143297901,84.35292308730736&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"');
       expect(htmlMarkup).toContain(`title="${escapeHtmlEntities(hindiDict.map.plantTitle)}"`);
       expect(htmlMarkup).toContain(`aria-label="${escapeHtmlEntities(hindiDict.map.plantTitle)}"`);
       expect(htmlMarkup).toContain('loading="lazy"');
@@ -108,7 +108,7 @@ describe('PlantMapEmbed Component (src/presentation/components/map/PlantMapEmbed
     it('should render Google Maps Directions CTA linking directly to plant navigation', () => {
       const htmlMarkup = renderMapWithLanguage('hi');
 
-      expect(htmlMarkup).toContain('href="https://www.google.com/maps/dir/?api=1&amp;destination=Ashish+Sudh+Jal+Sarsar+Siwan+Bihar+841226"');
+      expect(htmlMarkup).toContain('href="https://www.google.com/maps/dir/?api=1&amp;destination=26.29049143297901,84.35292308730736"');
       expect(htmlMarkup).toContain('target="_blank"');
       expect(htmlMarkup).toContain('rel="noopener noreferrer"');
       expect(htmlMarkup).toContain(escapeHtmlEntities(hindiDict.map.getDirectionsBtn));

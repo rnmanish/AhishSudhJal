@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
+import Image from 'next/image';
 import {
   Award,
   CheckCircle2,
@@ -14,6 +15,7 @@ import {
   Truck,
   Users,
 } from 'lucide-react';
+import { PRODUCTS } from '../../../infrastructure/config/products.data';
 import { useLanguage } from '../../i18n/useLanguage';
 
 export interface HeroSectionProps {
@@ -434,6 +436,14 @@ const heroStyles = `
     filter: drop-shadow(0 4px 12px rgba(0, 229, 255, 0.5));
   }
 
+  .asj-hero__jar-image {
+    width: 124px;
+    height: 124px;
+    border-radius: var(--radius-full, 9999px);
+    object-fit: cover;
+    display: block;
+  }
+
   .asj-hero__jar-tag {
     position: absolute;
     bottom: -6px;
@@ -646,6 +656,14 @@ export function HeroSection({
   onCheckVillageClick,
 }: HeroSectionProps): JSX.Element {
   const { isHindi, t: currentTranslations } = useLanguage();
+  const [hasHeroImageError, setHasHeroImageError] = useState<boolean>(false);
+  const heroJarImagePath = useMemo(() => {
+    return PRODUCTS.find((productRecord) => productRecord.id === 'jar-normal')?.imagePath;
+  }, []);
+
+  const handleHeroImageError = useCallback((): void => {
+    setHasHeroImageError(true);
+  }, []);
 
   const heroClassNames = useMemo(() => {
     return ['asj-hero', className].filter(Boolean).join(' ');
@@ -872,7 +890,21 @@ export function HeroSection({
       React.createElement(
         'div',
         { className: 'asj-hero__jar-circle' },
-        React.createElement(Droplets, { size: 64, className: 'asj-hero__jar-icon-main', 'aria-hidden': true }),
+        !hasHeroImageError && heroJarImagePath
+          ? React.createElement(Image, {
+              src: heroJarImagePath,
+              alt: isHindi ? '20 लीटर आरओ पानी जार' : '20L RO Water Jar',
+              width: 124,
+              height: 124,
+              className: 'asj-hero__jar-image',
+              priority: true,
+              onError: handleHeroImageError,
+            })
+          : React.createElement(Droplets, {
+              size: 64,
+              className: 'asj-hero__jar-icon-main',
+              'aria-hidden': true,
+            }),
         React.createElement(
           'span',
           { className: 'asj-hero__jar-tag' },

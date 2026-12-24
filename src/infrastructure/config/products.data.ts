@@ -13,6 +13,7 @@ export interface ProductRecord {
   readonly isAvailable: boolean;
   readonly description: string;
   readonly descriptionHindi: string;
+  readonly imagePath?: string;
 }
 
 export const PRODUCTS: readonly ProductRecord[] = [
@@ -29,6 +30,7 @@ export const PRODUCTS: readonly ProductRecord[] = [
     isAvailable: true,
     description: 'Multi-stage RO purified drinking water. Free doorstep delivery.',
     descriptionHindi: 'मल्टी-स्टेज आरओ शुद्ध पेयजल। मुफ्त डोरस्टेप डिलीवरी।',
+    imagePath: '/images/jar-normal.png',
   },
   {
     id: 'jar-chilled',
@@ -43,6 +45,7 @@ export const PRODUCTS: readonly ProductRecord[] = [
     isAvailable: true,
     description: 'Temperature-controlled chilled RO water. Same purity, refreshing cold.',
     descriptionHindi: 'ठंडा आरओ शुद्ध पानी। वही शुद्धता, ताज़गी भरी ठंडक।',
+    imagePath: '/images/jar-chilled.png',
   },
   {
     id: 'bulk-bottles',
@@ -57,6 +60,7 @@ export const PRODUCTS: readonly ProductRecord[] = [
     isAvailable: true,
     description: 'Sealed packaged bottles in cartons. For home, commercial, and event use.',
     descriptionHindi: 'सीलबंद पैकेज्ड बोतलें। घरेलू, व्यावसायिक और समारोह उपयोग के लिए।',
+    imagePath: '/images/bulk-bottles.png',
   },
   {
     id: 'event-supply',
@@ -71,5 +75,6 @@ export const PRODUCTS: readonly ProductRecord[] = [
     isAvailable: true,
     description: 'Bulk water supply for weddings, parties, and gatherings. Zero deposit on jars or dispensers.',
     descriptionHindi: 'शादी, पार्टी और समारोह के लिए थोक जल आपूर्ति। जार या डिस्पेंसर पर कोई जमा राशि नहीं।',
+    imagePath: '/images/event-supply.png',
   },
 ];

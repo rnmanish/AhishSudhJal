@@ -51,4 +51,25 @@ describe('Product Entity', () => {
     expect(bulkBottles.getUnitPrice(false)).toBeNull();
     expect(bulkBottles.hasDeposit()).toBe(false);
   });
+
+  it('returns the configured imagePath when provided and undefined otherwise', () => {
+    const productWithImage = new Product({
+      id: 'jar-chilled',
+      name: '20L Chilled Jar',
+      nameHindi: '20 लीटर ठंडा जार',
+      category: 'jar',
+      priceRs: 30,
+      recurringPriceRs: 25,
+      recurringDiscountRs: 5,
+      depositRs: 150,
+      unit: 'jar',
+      isAvailable: true,
+      description: 'Chilled RO water',
+      descriptionHindi: 'ठंडा आरओ पानी',
+      imagePath: '/images/jar-chilled.png',
+    });
+
+    expect(productWithImage.getImagePath()).toBe('/images/jar-chilled.png');
+    expect(jarProduct.getImagePath()).toBeUndefined();
+  });
 });
